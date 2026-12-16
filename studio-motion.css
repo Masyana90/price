@@ -202,7 +202,7 @@ body:has(.hero) .header.scrolled{background:#063581f5;backdrop-filter:blur(15px)
 .mobile-nav nav{color:var(--ink)}
 .btn,.filters button{border-radius:50px;min-height:44px}
 .hero{height:100svh;min-height:620px;position:relative;overflow:hidden;isolation:isolate;background:#508cdf url(images/sea.webp) center/100% 100% no-repeat;color:white}
-.hero h1{font:800 21vw/.94 var(--sans);position:absolute;left:50%;top:17%;transform:translate(-51%,calc(var(--travel,0) * -15vh));letter-spacing:-.092em}
+.hero .wordmark{font:800 21vw/.94 var(--sans);position:absolute;left:50%;top:17%;transform:translate(-51%,calc(var(--travel,0) * -15vh));letter-spacing:-.092em}
 .marble{position:absolute;height:72%;width:auto;top:22%;left:53%;transform:translate(calc(-50% + var(--x,0px)),calc(var(--y,0px) + var(--travel,0) * 24vh)) rotate(calc(var(--travel,0) * -22deg));transition:transform .35s ease-out;filter:drop-shadow(12px 26px 18px #0e386b38);pointer-events:none}
 .hero:after{content:"";position:absolute;bottom:4%;left:39%;width:19%;height:2%;background:#043a8599;filter:blur(10px);border-radius:100%;transform:translateX(-50%);z-index:-1}
 .invitation,.author,.down{position:absolute;color:#081e43;text-decoration:none}
@@ -230,14 +230,14 @@ h2 em,.catalog-hero em{font-family:Georgia,serif}
 .btn-outline:hover,.light:hover{background:#d9efff}
 @media(max-width:950px){
  .hero{background-size:cover}
- .hero h1{top:19%}
+ .hero .wordmark{top:19%}
  .marble{height:auto;width:min(65vw,52svh);top:27%}
  .author{bottom:12%;background:#ffffffeb;padding:6px 16px 6px 6px;border-radius:40px}
  .down{display:none}
 }
 @media(max-width:700px){
  .hero{min-height:670px;background-size:160% 100%}
- .hero h1{top:15%;font-size:21vw}
+ .hero .wordmark{top:15%;font-size:21vw}
  .marble{width:min(84vw,44svh);top:21%;left:52%}
  .invitation{bottom:5%;width:calc(100% - 2 * var(--pad));display:grid;gap:14px}
  .invitation p{font-size:17px}
@@ -249,13 +249,13 @@ h2 em,.catalog-hero em{font-family:Georgia,serif}
 }
 @media(max-width:380px){.author span{display:none}.author{padding:4px}}
 @media(prefers-reduced-motion:no-preference){
- .hero h1{animation:rise .85s ease-out}
+ .hero .wordmark{animation:rise .85s ease-out}
  .marble{animation:float-in 1.2s cubic-bezier(.16,.75,.3,1) both}
  .author,.invitation{animation:rise .75s .25s both}
  @keyframes rise{from{opacity:0;translate:0 28px}}
  @keyframes float-in{from{opacity:0;translate:0 18%;rotate:-16deg}}
 }
-.hero h1{font-size:min(21vw,36svh)}
+.hero .wordmark{font-size:min(21vw,36svh)}
 .hero:after{left:calc(53% - 17svh);bottom:5%}
 .hero:before{content:"";position:absolute;left:calc(53% - 17svh);bottom:4%;width:20svh;height:3svh;transform:translateX(-50%);border:1px solid #fffc;box-shadow:0 0 0 4px #fff3,0 0 0 10px #fff2;border-radius:100%}
 @media(max-width:950px){
@@ -263,7 +263,7 @@ h2 em,.catalog-hero em{font-family:Georgia,serif}
  .author{bottom:19%}
 }
 @media(max-width:700px){
- .hero h1{font-size:21vw}
+ .hero .wordmark{font-size:21vw}
  .invitation{bottom:6%}
  .author{bottom:calc(6% + 75px)}
  .marble{width:min(84vw,44svh,315px)}
@@ -305,4 +305,55 @@ h2 em,.catalog-hero em{font-family:Georgia,serif}
  .spin-hint{transform:none;left:calc(var(--pad) + 60px);bottom:calc(4% + 6px)}
  .spin{height:65%}
  .author{bottom:21%}
+}
+
+/* Type and editorial sections */
+.invitation h1{font:800 clamp(22px,2.2vw,40px)/1.09 var(--sans);letter-spacing:-.055em}
+.invitation p{margin-top:9px;font-size:clamp(14px,1.1vw,19px);letter-spacing:-.025em}
+.faq{display:grid;grid-template-columns: .85fr 1.15fr;gap:6vw;border-top:1px solid var(--line)}
+.faq h2{margin-top:24px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:clamp(17px,1.5vw,25px);line-height:1.35;letter-spacing:-.035em;display:flex;align-items:center;justify-content:space-between;gap:22px;padding-block:25px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font:300 26px var(--sans);color:var(--green)}
+.faq details[open] summary:after{content:"−"}
+.faq details[open] summary{color:var(--green)}
+.faq details p{max-width:54ch;margin:0 32px 26px 0;color:var(--muted)}
+.faq details a{color:var(--green)}
+.story-visual{background:linear-gradient(155deg,#f0fbff,#86caff 50%,#1f60bb)}
+.story-visual:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 18%,#72dcff,transparent 60%),linear-gradient(20deg,#063069,#2176dd);opacity:calc(sin(var(--phase,0) * 3.14159) * .88)}
+@media(max-width:850px){
+ .faq{grid-template-columns:1fr;gap:24px}
+ .faq h2 br{display:none}
+ .faq summary{padding-block:18px}
+}
+@media(max-width:700px){
+ .invitation h1{font-size:clamp(17px,4.7vw,24px)}
+ .invitation p{margin:0;font-size:12px}
+ .invitation{gap:6px}
+ .invitation .btn{margin-top:8px}
+ .story-text h2{font-size:clamp(2rem,9.2vw,3.2rem)}
+}
+
+/* Scroll-linked transitions keep ordinary scrolling and anchor navigation. */
+@media(prefers-reduced-motion:no-preference){
+ .faq details[open] p,.catalog-item[open] p,.service[open] p{animation:enter .38s ease-out both}
+ .product-link b,.btn span{transition:translate .35s ease}
+ .product-link:hover b,.btn:hover span{translate:3px -3px}
+ @supports (animation-timeline:view()){
+  .story-text article>*,.section-heading,.booking-grid,.care-copy,.about>div+div,.step-card,.faq details{
+    animation:chapter-in linear both;animation-timeline:view();animation-range:entry 0% entry 85%
+  }
+  .care-media img,.portrait img{
+    animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%
+  }
+  .story,.care-banner,.booking{
+    animation:unfold linear both;animation-timeline:view();animation-range:entry 0% entry 52%
+  }
+  .hero .wordmark{animation:rise .85s ease-out,depart linear both;animation-timeline:auto,view();animation-range:normal,exit 0% exit 100%}
+ }
+ @keyframes depart{to{scale:.91;opacity:.06}}
+ @keyframes chapter-in{from{opacity:.38;translate:0 24px}to{opacity:1;translate:0 0}}
+ @keyframes drift{from{transform:scale(1.16) translateY(-5%)}to{transform:scale(1.09) translateY(4%)}}
+ @keyframes unfold{from{clip-path:inset(0 3vw round 5vw)}to{clip-path:inset(0 0 round 0)}}
 }

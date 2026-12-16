@@ -1,3 +1,26 @@
+// Curved edge subdivision. Project the chord onto the two tangent planes
+// before interpolating its midpoint. Keep the flat cap out of the smoothing.
+function midpoint(a,b){
+  const direction=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];
+  const length=Math.hypot(...direction);
+  const normal=p=>{
+    const n=p.slice(3,6);
+    const magnitude=Math.hypot(...n)||1;
+    return n.map(x=>x/magnitude);
+  };
+  const u=normal(a),v=normal(b);
+  const dot=(x,y)=>x[0]*y[0]+x[1]*y[1]+x[2]*y[2];
+  const result=a.map((x,i)=>(x+b[i])*.5);
+  if(length>.00001 && dot(u,v)>.25 && !(a[1]===b[1]&&a[1]>1.5)){
+    const du=dot(direction,u),dv=dot(direction,v);
+    const normalOffset=(du+dv)/(length*length);
+    for(let i=0;i<3;i++){
+      result[i]+=(dv*v[i]-du*u[i])*.125;
+      result[i+3]=(u[i]+v[i])*.5-direction[i]*normalOffset*.25;
+    }
+  }
+  return result;
+}
 // The site's orbit mesh uses the CC0 MakeHuman hm08 base (see e97177b).
 // Isolate one foot, articulate the ankle and close the cut with a planar cap.
 function sculpture(bytes) {
@@ -14,8 +37,20 @@ function sculpture(bytes) {
     const [nx,ny,nz] = [6,7,8].map(k=>data.getInt8(start+k)/127);
     const bend = .59 * Math.max(0,Math.min(1,(1.26-y)/.66));
     vertices[i] = [x-.78+.11*y,...rotate(y-.64,z-.19,bend),nx,...rotate(ny,nz,bend),data.getUint8(start+9)/255];
+    vertices[i].id=i;
   }
   const top = limit-.64;
+  const edges=new Map();
+  function split(a,b){
+    if(a.id===undefined||b.id===undefined)return midpoint(a,b);
+    const key=Math.min(a.id,b.id)*count+Math.max(a.id,b.id);
+    if(!edges.has(key))edges.set(key,midpoint(a,b));
+    return edges.get(key);
+  }
+  function patch(a,b,c){
+    const ab=split(a,b),bc=split(b,c),ca=split(c,a);
+    triangles.push(...a,...ab,...ca, ...ab,...b,...bc, ...ca,...bc,...c, ...ab,...bc,...ca);
+  }
   const cap = p => [...p.slice(0,3),0,1,0,1];
   for(let i=0;i<faces*3;i+=3) {
     const points = [0,1,2].map(k=>vertices[indices[i+k]]);
@@ -31,7 +66,7 @@ function sculpture(bytes) {
         edge.push(cap(p));
       }
     });
-    for(let k=2;k<poly.length;k++) triangles.push(...poly[0],...poly[k-1],...poly[k]);
+    for(let k=2;k<poly.length;k++) patch(poly[0],poly[k-1],poly[k]);
     if(edge.length===2) triangles.push(0,top,0,0,1,0,1,...edge[0],...edge[1]);
   }
   return new Float32Array(triangles);
@@ -94,13 +129,20 @@ void main(){
   float gloss=max(0.,dot(normalize(key+v),n));
   vec3 p=local*3.;
   float cloud=noise(p)+.35*noise(p*3.4)+.12*noise(p*12.);
-  float veins=1.-smoothstep(.0,.055,abs(fract(dot(local,vec3(.65,.48,.27))+cloud*.8)-.5));
-  vec3 stone=vec3(.99,.975,.942)-.048*cloud-.074*veins;
+  // Layer mineral seams in object space, so they follow the model through a turn.
+  float strata=dot(local,vec3(.83,.51,.46))+.52*cloud+.025*noise(p*24.);
+  float seam=abs(fract(strata)-.5);
+  float veins=(1.-smoothstep(.001,.019+fwidth(strata),seam))*.8+
+              (1.-smoothstep(.008,.090,seam))*.35;
+  float flecks=noise(local*118.);
+  float glaze=pow(max(0.,dot(reflect(-v,n),normalize(vec3(.7,.1,-.6)))),12.);
+  vec3 stone=vec3(.99,.975,.942)-.051*cloud-vec3(.15,.115,.08)*veins+.038*(flecks-.5);
   vec3 light=vec3(.26,.36,.52)+vec3(.68,.64,.58)*diffuse+.08*n.y;
   float water=sin(local.y*31.+sin(local.x*14.+time)+time*1.4+cloud*4.);
   light+=vec3(.18,.33,.48)*max(0.,-n.y)*(.6+.4*smoothstep(.78,1.,water));
   vec3 color=stone*light*(.67+.33*ao)+vec3(.48,.64,.8)*rim*.62;
-  color+=.22*pow(gloss,66.)+.08*pow(gloss,8.);
+  color+=.24*pow(gloss,86.)+.08*pow(gloss,8.)+glaze*vec3(.16,.24,.29);
+  color+=vec3(.13,.085,.045)*pow(max(0.,dot(n,normalize(vec3(.4,.9,-.3)))),6.);
   color-=.16*max(color-.68,vec3(0.));
   if(mirror){
     vec2 uv=gl_FragCoord.xy/resolution;
@@ -304,13 +346,17 @@ function mount(host,mesh,image){
     }else{
       const first=chapters[0].getBoundingClientRect();
       const lastStep=chapters[2].getBoundingClientRect();
-      const p=clamp((innerHeight*.55-first.top)/(lastStep.bottom-first.top));
-      const close=smooth((p-.2)*3)-smooth((p-.64)*3);
-      draw(clock,[.55+p*6.28,.2+Math.sin(p*6)*.39,-.48+p*.63],
-        .5,.49-.12*close,Math.min(.49,rect.width/rect.height*.57)*(1+close*.56));
+      const mobile=innerWidth<=700;
+      const focus=mobile?rect.bottom+(innerHeight-rect.bottom)*.45:innerHeight*.53;
+      const raw=clamp((focus-first.top)/(lastStep.bottom-first.top));
+      const p=raw-Math.sin(raw*6*Math.PI)*.036;
+      const close=smooth((p-.21)/.24)-smooth((p-.56)/.25);
+      host.style.setProperty("--phase",p);
+      draw(clock,[.28+p*6.28,.16+Math.sin(p*6)*.48,-.6+p*.74],
+        .5,.49-.12*close,Math.min(.49,rect.width/rect.height*.57)*(1+close*.73));
     }
     host.classList.add("rendered");
-    if(isHero&&!paused) schedule();
+    if(isHero&&!paused && rect.bottom>0) schedule();
   }
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
