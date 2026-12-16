@@ -17,10 +17,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="studio-motion.css?v=5">
+<link rel="stylesheet" href="studio-motion.css?v=6">
 <link rel="icon" href="images/marble.webp">
-<script type="module" src="sculpture.js?v=5"></script>
-<script src="studio-motion.js?v=5" defer>
+<script type="module" src="sculpture.js?v=6"></script>
+<script src="studio-motion.js?v=6" defer>
 </script>
 <script type="application/ld+json">
 {
@@ -184,7 +184,7 @@
 <noscript>
 <style>
 body:has(.hero) .header{background:#063581}
-.model-panel,.story-visual{display:none}
+
 .story,.service-layout{display:block}
 .story-text article{min-height:auto;padding-block:48px}
 </style>
@@ -223,7 +223,9 @@ body:has(.hero) .header{background:#063581}
 </div>
 </header>
 <main id="content">
-<section class="hero" id="exam">
+<div class="journey" id="exam">
+<div class="stage">
+<section class="hero">
   <div class="wordmark" aria-hidden="true">Лёгкость</div>
   <img class="marble" src="images/marble.webp" alt="" fetchpriority="high">
   <div class="invitation">
@@ -242,99 +244,60 @@ body:has(.hero) .header{background:#063581}
   <a class="down" href="#visit" aria-label="Как проходит приём">↓</a>
 </section>
 <section class="story" id="visit" aria-label="Этапы ухода">
-<div class="story-visual">
-<div class="story-pics">
-<div class="story-image active" data-scene="0">
-<picture>
-<img src="images/marble.webp" alt="" loading="lazy">
-</picture>
-</div>
-<div class="story-image" data-scene="1">
-<picture>
-<img src="images/marble.webp" alt="" loading="lazy">
-</picture>
-</div>
-<div class="story-image" data-scene="2">
-<picture>
-<img src="images/silk.webp" alt="" loading="lazy">
-</picture>
-</div>
-</div>
-<div class="story-overlay">
-<span id="scene-number">01 / 03</span>
-<span class="story-track">
-<i>
-</i>
-</span>
-<span>КАК ПРОХОДИТ ПРИЁМ</span>
-</div>
-</div>
 <div class="story-text">
 <article data-step="0">
-<span class="eyebrow">01 — На приёме</span>
+<span class="eyebrow">01 / 03 · На приёме</span>
 <h2>Сначала —<br>
 <em>осмотр.</em>
 </h2>
-<p>Расскажите, что вас беспокоит. Я осмотрю кожу стоп и ногти, объясню, какие участки требуют внимания, и предложу варианты ухода.</p>
+<p>Расскажите, что вас беспокоит. Я осмотрю стопы и ногти, объясню, какие участки требуют внимания, и предложу уход.</p>
 </article>
 <article data-step="1">
-<span class="eyebrow">02 — Процедура</span>
-<h2>Педикюр или<br> <em>точечный уход?</em>
+<span class="eyebrow">02 / 03 · Процедура</span>
+<h2>Педикюр или<br> <em>одна зона?</em>
 </h2>
-<p>Можно обработать стопы и ногти за один визит или выбрать отдельную услугу, например обработку мозоли или края вросшего ногтя.</p>
+<p>Можно сделать полный педикюр или обработать только одну зону, например мозоль или край вросшего ногтя.</p>
 </article>
 <article data-step="2">
-<span class="eyebrow">03 — После визита</span>
+<span class="eyebrow">03 / 03 · После визита</span>
 <h2>Уход между<br>
 <em>визитами</em>
 </h2>
 <p>Покажу, как наносить средство на кожу стоп, и объясню, как часто им пользоваться дома.</p>
-<a class="inline-link" href="#home-care">Домашний уход ↗</a>
+<a class="inline-link" href="#services">Посмотреть цены ↓</a>
 </article>
 </div>
 </section>
+<nav class="chapters" hidden aria-label="Этапы приёма">
+<button type="button">Осмотр</button>
+<button type="button">Процедура</button>
+<button type="button">Уход</button>
+</nav>
+</div>
+</div>
 <section class="section services wrap" id="services">
-<span id="treatment">
-</span>
+<span id="treatment"></span>
 <div class="section-heading">
 <div>
-<p class="eyebrow reveal">02 — Прайс-лист</p>
+<p class="eyebrow reveal">Прайс-лист</p>
 <h2 class="reveal">Услуги <em>и цены</em>
 </h2>
 </div>
-<p class="lead reveal">Педикюр стоит от 2 500 до 3 500 ₽. Раскройте название услуги, чтобы узнать, что входит в стоимость.</p>
+<p class="lead reveal">Нажмите на услугу, чтобы узнать, что входит в стоимость.</p>
 </div>
 <div class="service-layout">
-<div class="model-panel">
-<div class="model-top">
-<span class="eyebrow">Интерактивный обзор</span>
-<span>360°</span>
-</div>
-<div class="model-stage">
-<picture>
-<img src="images/marble.webp" alt="" loading="lazy">
-</picture>
-<iframe id="foot-view" title="Интерактивная трёхмерная модель стоп" allow="autoplay; fullscreen" hidden>
-</iframe>
-</div>
-<div class="model-bottom">
-<div class="model-status" role="status" id="model-status">Выберите услугу, чтобы определить зону ухода.</div>
-<button class="btn btn-outline" type="button" id="model-load">Открыть 3D-модель ↗</button>
-<a class="credit" href="https://sketchfab.com/3d-models/female-feet-050df1b193cb491baf1b0d186e184b2f">Модель: Lassi Kaukonen / Sketchfab</a>
-</div>
-</div>
-<div class="prices">
 <div class="filters" aria-label="Фильтр услуг" hidden>
 <button type="button" data-filter="all" aria-pressed="true">Все</button>
 <button type="button" data-filter="0" aria-pressed="false">Педикюр</button>
-<button type="button" data-filter="1" aria-pressed="false">Уход за ногтями</button>
-<button type="button" data-filter="2" aria-pressed="false">Локальная обработка</button>
-<button type="button" data-filter="3" aria-pressed="false">Коррекция ногтей</button>
+<button type="button" data-filter="1" aria-pressed="false">Ногти</button>
+<button type="button" data-filter="2" aria-pressed="false">Отдельные зоны</button>
+<button type="button" data-filter="3" aria-pressed="false">Коррекция</button>
 </div>
+<div class="prices">
 <section class="price-section" data-group="0">
 <h3>Педикюр<span>2 500–3 500 ₽</span>
 </h3>
-<details class="service" data-zone="whole">
+<details class="service">
 <summary>
 <span>Профилактический аппаратный педикюр</span>
 <strong>3 000 ₽</strong>
@@ -343,7 +306,7 @@ body:has(.hero) .header{background:#063581}
 </summary>
 <p>Аппаратная обработка десяти ногтевых пластин и кожи стоп.</p>
 </details>
-<details class="service" data-zone="whole">
+<details class="service">
 <summary>
 <span>Медицинский аппаратный педикюр</span>
 <strong>3 500 ₽</strong>
@@ -352,7 +315,7 @@ body:has(.hero) .header{background:#063581}
 </summary>
 <p>Обработка ногтей и кожи стоп. Объём работы обсуждается на приёме.</p>
 </details>
-<details class="service" data-zone="whole">
+<details class="service">
 <summary>
 <span>Классический педикюр</span>
 <strong>2 500 ₽</strong>
@@ -361,7 +324,7 @@ body:has(.hero) .header{background:#063581}
 </summary>
 <p>Обработка стоп и десяти ногтевых пластин.</p>
 </details>
-<details class="service" data-zone="whole">
+<details class="service">
 <summary>
 <span>Комбинированный педикюр</span>
 <strong>3 000 ₽</strong>
@@ -374,7 +337,7 @@ body:has(.hero) .header{background:#063581}
 <section class="price-section" data-group="1">
 <h3>Уход за ногтями<span>2 000–3 000 ₽</span>
 </h3>
-<details class="service" data-zone="nails">
+<details class="service">
 <summary>
 <span>Аппаратный педикюр здоровых ногтей</span>
 <strong>2 000 ₽</strong>
@@ -383,7 +346,7 @@ body:has(.hero) .header{background:#063581}
 </summary>
 <p>Обработка десяти ногтевых пластин без обработки стоп.</p>
 </details>
-<details class="service" data-zone="nails">
+<details class="service">
 <summary>
 <span>Аппаратная обработка ногтей средней сложности</span>
 <strong>2 500 ₽</strong>
@@ -392,7 +355,7 @@ body:has(.hero) .header{background:#063581}
 </summary>
 <p>Обработка десяти ногтевых пластин без обработки стоп.</p>
 </details>
-<details class="service" data-zone="nails">
+<details class="service">
 <summary>
 <span>Аппаратная обработка ногтей высокой сложности</span>
 <strong>3 000 ₽</strong>
@@ -405,7 +368,7 @@ body:has(.hero) .header{background:#063581}
 <section class="price-section" data-group="2">
 <h3>Локальная обработка<span>900–2 000 ₽</span>
 </h3>
-<details class="service" data-zone="sole">
+<details class="service">
 <summary>
 <span>Обработка кожи двух стоп</span>
 <strong>1 500 ₽</strong>
@@ -414,7 +377,7 @@ body:has(.hero) .header{background:#063581}
 </summary>
 <p>Обработка кожи обеих стоп без патологических изменений.</p>
 </details>
-<details class="service" data-zone="heel">
+<details class="service">
 <summary>
 <span>Обработка кожи с гиперкератозом и трещинами</span>
 <strong>2 000 ₽</strong>
@@ -423,7 +386,7 @@ body:has(.hero) .header{background:#063581}
 </summary>
 <p>Обработка кожи стоп без обработки ногтей.</p>
 </details>
-<details class="service" data-zone="sole">
+<details class="service">
 <summary>
 <span>Обработка одной мозоли</span>
 <strong>900 ₽</strong>
@@ -432,7 +395,7 @@ body:has(.hero) .header{background:#063581}
 </summary>
 <p>Стержневые, плоские и межпальцевые мозоли.</p>
 </details>
-<details class="service" data-zone="bigtoe">
+<details class="service">
 <summary>
 <span>Обработка вросшего ногтя, 1 зона</span>
 <strong>1 000 ₽</strong>
@@ -445,7 +408,7 @@ body:has(.hero) .header{background:#063581}
 <section class="price-section" data-group="3">
 <h3>Коррекция ногтей<span>1 500–3 000 ₽</span>
 </h3>
-<details class="service" data-zone="bigtoe">
+<details class="service">
 <summary>
 <span>Нитиноловая нить на большом пальце</span>
 <strong>3 000 ₽</strong>
@@ -454,7 +417,7 @@ body:has(.hero) .header{background:#063581}
 </summary>
 <p>Коррекция ногтевой пластины с помощью нитиноловой нити.</p>
 </details>
-<details class="service" data-zone="outertoes">
+<details class="service">
 <summary>
 <span>Нитиноловая нить на маленьком пальце</span>
 <strong>1 500 ₽</strong>

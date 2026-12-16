@@ -167,7 +167,7 @@ function ocean(gl,image) {
     precision highp float;
     in vec2 uv;
     uniform sampler2D sea;
-    uniform float clock, aspect, crop, strength;
+    uniform float clock, aspect, crop, strength, opacity;
     uniform vec2 touchPoint;
     out vec4 result;
     void main(){
@@ -184,7 +184,7 @@ function ocean(gl,image) {
       float shadow=strength*exp(-r*r*27.);
       col*=1.-.34*shadow;
       col+=vec3(.52,.74,1.)*(.7*max(rings,0.)+.19*pow(max(wave*.72,0.),10.)*depth);
-      result=vec4(col,1.);
+      result=vec4(col*opacity,opacity);
     }`;
   for (const [type,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]) {
     const shader=gl.createShader(type);
@@ -203,12 +203,14 @@ function ocean(gl,image) {
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   const [clock,aspect,touch,crop,strength]=["clock","aspect","touchPoint","crop","strength"].map(k=>gl.getUniformLocation(program,k));
-  return (t,x,w,h)=>{
+  const opacity=gl.getUniformLocation(program,"opacity");
+  return (t,x,w,h,mix)=>{
     gl.useProgram(program);
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.SCISSOR_TEST);
     gl.scissor(0,0,gl.canvas.width,Math.floor(gl.canvas.height*.18));
     gl.uniform1f(clock,t);
+    gl.uniform1f(opacity,1-mix);
     gl.uniform1f(aspect,gl.canvas.width/gl.canvas.height);
     gl.uniform2f(touch,x,.115);
     gl.uniform1f(crop,w<=700?.625:w<=950?w/h*image.height/image.width:1);
@@ -245,19 +247,19 @@ function renderer(canvas, mesh, image) {
   const angles=loc("angles"),center=loc("center"),scale=loc("scale"),time=loc("time");
   const water=image && ocean(gl,image);
   const mirror=loc("mirror"),resolution=loc("resolution");
-  return (t,rotation,x,y,size)=>{
+  return (t,rotation,x,y,size,mix)=>{
     const w=canvas.clientWidth,h=canvas.clientHeight;
-    const dpr=Math.min(devicePixelRatio,1.65,1850/Math.max(w,h));
+    const dpr=Math.min(devicePixelRatio,w<=760?1.45:1.65,1850/Math.max(w,h));
     const width=Math.round(w*dpr),height=Math.round(h*dpr);
     if(canvas.width!==width||canvas.height!==height){
       canvas.width=width;canvas.height=height;
       gl.viewport(0,0,width,height);
     }
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    const wet=water && w>950;
-    if(water){
+    const wet=water && w>950 && mix<.05;
+    if(water && mix<1){
       const toeX=x-size*h/w*.67*Math.sin(rotation[0]);
-      water(t,toeX,w,h);
+      water(t,toeX,w,h,mix);
     }
     gl.useProgram(program);
     gl.uniform2f(resolution,width,height);
@@ -282,8 +284,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const clamp=n=>Math.max(0,Math.min(1,n));
 const smooth=n=>clamp(n)**2*(3-2*clamp(n));
 const hero=document.querySelector(".hero");
-const study=document.querySelector(".story-visual");
-const chapters=[...document.querySelectorAll("[data-step]")];
+const journey=hero.closest(".journey");
 const pause=document.querySelector(".motion-switch");
 let paused=false, pointerX=0, pointerY=0, spin=0, drag=null;
 const grip=document.querySelector(".spin");
@@ -315,9 +316,10 @@ function mount(host,mesh,image){
   const canvas=document.createElement("canvas");
   canvas.setAttribute("aria-hidden","true");
   canvas.className="sculpture";
-  const isHero=host===hero;
+
   let draw=renderer(canvas,mesh,image);
   host.append(canvas);
+  const touch=matchMedia("(pointer: coarse)");
   let frame=0,visible=false,clock=0,last=0,yaw=0,pitch=0;
   const schedule=()=>{
     if(!frame && visible && !document.hidden && !reduce.matches && draw)
@@ -327,36 +329,35 @@ function mount(host,mesh,image){
     frame=0;
     if(!visible||document.hidden||reduce.matches||!draw) return;
     // Limit continuous rendering on high-refresh displays.
-    if(isHero && !paused && now-last<15){schedule();return;}
+    if(!paused && now-last<(touch.matches && !drag ? 31 : 15)){schedule();return;}
     const dt=Math.min(.1,(now-last)/1000);
     last=now;
     if(!paused) clock+=dt;
     const rect=host.getBoundingClientRect();
-    if(isHero){
-      const scroll=clamp(-rect.top/rect.height);
-      const intro=smooth(clock/1.1);
-      const narrow=rect.width<=700;
-      const k=1-Math.exp(-dt*6);
-      if(!paused)yaw+=(pointerX*.75-yaw)*k;
-      if(!paused)pitch+=(pointerY*.33-pitch)*k;
-      const tilt=1.21+spin+yaw+.1*Math.sin(clock*.68)-1.25*(1-intro)+2.7*scroll;
-      draw(clock,[tilt,.17+pitch,-.31+.04*Math.sin(clock*.75)-.4*scroll],
-        (.53-.18*scroll),(narrow?.47:.595)+.012*Math.sin(clock*1.3)+.13*scroll,
-        Math.min(narrow?.32:rect.width<=950?.36:.445,rect.width/rect.height*.56)*(.74+.26*intro+.18*scroll));
-    }else{
-      const first=chapters[0].getBoundingClientRect();
-      const lastStep=chapters[2].getBoundingClientRect();
-      const mobile=innerWidth<=700;
-      const focus=mobile?rect.bottom+(innerHeight-rect.bottom)*.45:innerHeight*.53;
-      const raw=clamp((focus-first.top)/(lastStep.bottom-first.top));
-      const p=raw-Math.sin(raw*6*Math.PI)*.036;
-      const close=smooth((p-.21)/.24)-smooth((p-.56)/.25);
-      host.style.setProperty("--phase",p);
-      draw(clock,[.28+p*6.28,.16+Math.sin(p*6)*.48,-.6+p*.74],
-        .5,.49-.12*close,Math.min(.49,rect.width/rect.height*.57)*(1+close*.73));
-    }
+    // One continuous camera path from the cover through all three steps.
+    const phase=Number(journey.style.getPropertyValue("--phase"));
+    const blend=smooth(phase);
+    const mix=(a,b)=>a+(b-a)*blend;
+    const intro=smooth(clock/1.1);
+    const narrow=rect.width<=760;
+    const k=1-Math.exp(-dt*6);
+    if(!paused)yaw+=(pointerX*.75-yaw)*k;
+    if(!paused)pitch+=(pointerY*.33-pitch)*k;
+    const turn=smooth(phase-1)+smooth(phase-2);
+    const focus=Math.sin(turn*Math.PI/2);
+    const base=Math.min(narrow?.32:rect.width<=950?.36:.445,rect.width/rect.height*.56);
+    const size=narrow?Math.min(.185,rect.width/rect.height*.38):Math.min(.385,rect.width/rect.height*.233);
+    const tilt=1.21+(spin%(2*Math.PI))+yaw+.1*Math.sin(clock*.68)-1.25*(1-intro);
+    const startAngle=1.21+Math.atan2(Math.sin(tilt-1.21),Math.cos(tilt-1.21));
+    draw(clock,[
+      mix(startAngle,1.75+turn*3.13),
+      mix(.17+pitch,.23+.19*focus),
+      mix(-.31+.04*Math.sin(clock*.75),-.39+.28*focus)
+    ],mix(.53,narrow?.51:.277),
+      mix((narrow?.47:.595)+.012*Math.sin(clock*1.3),narrow?.286:.54),
+      mix(base*(.74+.26*intro),size*(1+.08*focus)),blend);
     host.classList.add("rendered");
-    if(isHero&&!paused && rect.bottom>0) schedule();
+    if(!paused && phase<1 && rect.bottom>0) schedule();
   }
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
@@ -370,7 +371,8 @@ function mount(host,mesh,image){
     schedule();
   });
   pause.addEventListener("click",schedule);
-  if(isHero)grip.addEventListener("rotate",schedule);
+  host.addEventListener("phasechange",schedule);
+  grip.addEventListener("rotate",schedule);
   canvas.addEventListener("webglcontextlost",e=>{
     e.preventDefault();draw=null;host.classList.remove("rendered");
   });
@@ -391,7 +393,7 @@ async function start(){
   sky.src="images/sea.webp";
   await sky.decode();
   mount(hero,mesh,sky);
-  mount(study,mesh);
+
 }
 const launch=()=>start().catch(error=>console.warn("Using illustration",error));
 if(reduce.matches) reduce.addEventListener("change",launch,{once:true});
