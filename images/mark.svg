@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="19" fill="#094db5"/>
-  <g stroke="white" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path stroke-width="4.5" d="M10 40 15 15 24 36 36 15 33 42M54 15 35 29Q40 29 45 36T55 43"/>
-    <path stroke-width="3" d="M9 51Q20 43 32 49T55 50"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+  <title>Мария Колесник — подолог</title>
+  <rect width="320" height="320" rx="86" fill="white"/>
+  <g fill="#084cb2" transform="translate(-888 -59)">
+    <path d="M1039 143C1051 175 1033 203 1005 232C984 254 970 272 970 293C970 327 1000 352 1034 352C1075 352 1102 318 1102 274C1102 220 1076 176 1039 143Z"/>
+    <ellipse cx="1003" cy="113" rx="19" ry="29" transform="rotate(26 1003 113)"/>
+    <ellipse cx="1043" cy="115" rx="13" ry="20" transform="rotate(24 1043 115)"/>
+    <ellipse cx="1070" cy="125" rx="11" ry="17" transform="rotate(25 1070 125)"/>
+    <ellipse cx="1094" cy="137" rx="9.5" ry="15" transform="rotate(25 1094 137)"/>
+    <ellipse cx="1115" cy="159" rx="8.5" ry="14" transform="rotate(26 1115 159)"/>
   </g>
 </svg>
