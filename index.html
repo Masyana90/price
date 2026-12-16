@@ -7,20 +7,29 @@
 <title>Подолог во Всеволожске — Мария Колесник | Услуги и цены</title>
 <meta name="description" content="Медицинский аппаратный педикюр — 3 500 ₽, обработка вросшего ногтя — 1 000 ₽ за зону. Всеволожск, Октябрьский проспект, 90. Запись по телефону +7 921 577-46-16.">
 <meta name="theme-color" content="#0953ac">
+<link rel="icon" type="image/svg+xml" href="images/mark.svg">
+<link rel="apple-touch-icon" href="images/touch.png">
 <link rel="canonical" href="https://starscream001.github.io/price/">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Подолог во Всеволожске — Мария Колесник | Услуги и цены">
 <meta property="og:description" content="Медицинский аппаратный педикюр — 3 500 ₽, обработка вросшего ногтя — 1 000 ₽ за зону. Всеволожск, Октябрьский проспект, 90. Запись по телефону +7 921 577-46-16.">
 <meta property="og:url" content="https://starscream001.github.io/price/">
-<meta property="og:image" content="https://starscream001.github.io/price/maria.jpg">
+<meta property="og:site_name" content="Мария Колесник · Подолог">
+<meta property="og:image" content="https://starscream001.github.io/price/images/visit-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Мария Колесник — подолог во Всеволожске. Услуги, цены и запись на приём.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://starscream001.github.io/price/images/visit-card.jpg">
+<meta name="twitter:image:alt" content="Мария Колесник — подолог во Всеволожске. Услуги, цены и запись на приём.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="studio-motion.css?v=8">
-<link rel="icon" href="images/marble.webp">
-<script type="module" src="sculpture.js?v=8"></script>
-<script src="studio-motion.js?v=8" defer>
+<link rel="stylesheet" href="studio-motion.css?v=9">
+<script type="module" src="sculpture.js?v=9"></script>
+<script src="studio-motion.js?v=9" defer>
 </script>
 <script type="application/ld+json">
 {
@@ -28,6 +37,7 @@
   "@graph": [
     {
       "@type": "LocalBusiness",
+      "logo": "https://starscream001.github.io/price/images/touch.png",
       "@id": "https://starscream001.github.io/price/#cabinet",
       "name": "Кабинет подолога Марии Колесник",
       "url": "https://starscream001.github.io/price/",
@@ -195,7 +205,7 @@ body:has(.hero) .header{background:#063581}
 <header class="header">
 <div class="header-inner">
 <a class="brand" href="#exam">
-<span class="brand-mark" aria-hidden="true">МК</span>
+<img class="brand-mark" src="images/mark.svg" width="40" height="40" alt="">
 <span>Мария Колесник<small>ПОДОЛОГ · ВСЕВОЛОЖСК</small>
 </span>
 </a>
@@ -209,13 +219,21 @@ body:has(.hero) .header{background:#063581}
 <a class="btn header-book" href="#booking">Записаться <span aria-hidden="true">↗</span>
 </a>
 <details class="mobile-nav">
-<summary>Меню</summary>
+<summary aria-label="Меню"><span></span></summary>
 <nav aria-label="Мобильное меню">
+<div class="menu-links">
 <a href="#services">Услуги и цены</a>
-<a href="#about">О специалисте</a>
-<a href="#questions">Вопросы</a>
+<a href="#visit">Как проходит приём</a>
+<a href="#about">О Марии</a>
 <a href="polylook.html">Домашний уход</a>
-<a href="#location">Контакты</a>
+<a href="#questions">Вопросы и ответы</a>
+<a href="#location">Адрес и расписание</a>
+</div>
+<div class="menu-contact">
+<a class="menu-call" href="tel:+79215774616">+7 921 577-46-16</a>
+<a href="#location">Всеволожск, Октябрьский проспект,&nbsp;90</a>
+<a class="btn" href="#booking">Написать Марии ↗</a>
+</div>
 </nav>
 </details>
 </div>
@@ -230,7 +248,7 @@ body:has(.hero) .header{background:#063581}
   <img class="marble" src="images/marble.webp" alt="" fetchpriority="high">
   <div class="invitation">
     <h1>Подолог<br> во Всеволожске</h1>
-    <p>Мешает мозоль или врастает ноготь?<br>Полный педикюр не обязателен.</p>
+    <p>Мозоли, трещины, вросший ноготь.<br>Можно прийти с одной проблемой.</p>
     <a class="btn" href="#services">Услуги и цены ↓</a>
   </div>
   <a href="#about" class="author">
@@ -281,14 +299,15 @@ body:has(.hero) .header{background:#063581}
 <h2 class="reveal">Услуги <em>и цены</em>
 </h2>
 </div>
-<p class="lead reveal">Не знаете, что выбрать? <a href="#booking">Спросите меня</a></p>
+<p class="lead reveal">Не знаете, что выбрать? <a href="#booking">Спросить Марию</a></p>
 </div>
 <div class="service-layout">
 <div class="filters" aria-label="Фильтр услуг" hidden>
 <button type="button" data-filter="all" aria-pressed="true">Все</button>
 <button type="button" data-filter="0" aria-pressed="false">Педикюр</button>
 <button type="button" data-filter="1" aria-pressed="false">Ногти</button>
-<button type="button" data-filter="2" aria-pressed="false">Отдельные зоны</button>
+<button type="button" data-filter="2" aria-pressed="false">Мозоли и пятки</button>
+<button type="button" data-filter="4" aria-pressed="false">Вросший ноготь</button>
 <button type="button" data-filter="3" aria-pressed="false">Коррекция</button>
 </div>
 <div class="prices">
@@ -364,7 +383,7 @@ body:has(.hero) .header{background:#063581}
 </details>
 </section>
 <section class="price-section" data-group="2">
-<h3>Локальная обработка<span>900–2 000 ₽</span>
+<h3>Кожа стоп и мозоли<span>900–2 000 ₽</span>
 </h3>
 <details class="service">
 <summary>
@@ -393,6 +412,9 @@ body:has(.hero) .header{background:#063581}
 </summary>
 <p>Стержневые, плоские и межпальцевые мозоли.</p>
 </details>
+</section>
+<section class="price-section" data-group="4">
+<h3>Вросший ноготь</h3>
 <details class="service">
 <summary>
 <span>Обработка вросшего ногтя, 1 зона</span>
@@ -463,7 +485,7 @@ body:has(.hero) .header{background:#063581}
 </div>
 <div class="bio">
 <p class="lead">Я дипломированный подолог с медицинским образованием по специальности «Сестринское дело».</p>
-<p>Можно прийти, даже если неловко показывать стопы. Я работаю с мозолями, трещинами и вросшими ногтями. Сначала выслушаю вас и объясню, что предлагаю сделать.</p>
+<p>Если вам неловко показывать стопы, скажите мне об этом. Мы начнём с разговора. Я объясню, что предлагаю сделать, и мы вместе выберем подходящий уход.</p>
 </div>
 <div class="experience">
 <strong>24</strong>
@@ -492,7 +514,7 @@ body:has(.hero) .header{background:#063581}
 <h2>Запись<br>
 <em>на приём</em>
 </h2>
-<p class="lead">Для записи хватит пары строк.<br><span class="message-sample">«Мария, здравствуйте! Натирает палец в обуви. Когда можно прийти?»</span></p>
+<p class="lead">Позвоните или напишите мне. Договоримся о дне и времени приёма.</p>
 <div class="chosen" hidden><span></span><button type="button" aria-label="Сбросить выбор услуги">×</button></div>
 <div class="contact-actions">
 <a class="btn light" href="https://max.ru/u/f9LHodD0cOIDWlmFbb30WPRnYsYARx5hOiN-JXVBSh670RS9WmrFy0OLJL8">MAX ↗</a>
@@ -500,6 +522,12 @@ body:has(.hero) .header{background:#063581}
 <a class="btn ghost" href="https://wa.me/79215774616">WhatsApp ↗</a>
 </div>
 <a class="phone" href="tel:+79215774616">+7 921 577-46-16</a>
+<details class="draft-message">
+<summary>Что написать для записи?</summary>
+<p class="message-sample">Здравствуйте, Мария! Хочу записаться на приём. Подскажите, пожалуйста, ближайшее свободное время.</p>
+<button type="button" class="copy-message" hidden>Скопировать текст</button>
+<span class="copy-result" role="status"></span>
+</details>
 </div>
 <div class="location" id="location">
 <span id="schedule">
@@ -542,7 +570,7 @@ body:has(.hero) .header{background:#063581}
 </details>
 <div class="wrap footer-inner">
 <a class="brand" href="#exam">
-<span class="brand-mark">МК</span>
+<img class="brand-mark" src="images/mark.svg" width="40" height="40" alt="">
 <span>Мария Колесник<small>КАБИНЕТ ПОДОЛОГА</small>
 </span>
 </a>

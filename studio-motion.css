@@ -575,3 +575,95 @@ h2 em,.catalog-hero em{font-family:Georgia,serif}
   @keyframes flow-in{from{opacity:.65;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
  }
 }
+
+/* Identity and the mobile route to booking */
+.brand .brand-mark{display:block;border:1px solid #ffffff70;border-radius:30%;flex:none}
+.booking:focus{outline:none}
+.contact-actions .btn{font-size:15px;min-height:50px}
+.booking .phone{color:white;gap:12px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.draft-message{margin-top:16px}
+.draft-message summary,.copy-message{cursor:pointer;min-height:46px;font-size:15px;font-weight:600}
+.draft-message summary{list-style:none;display:flex;align-items:center;gap:9px;color:#cbeaff}
+.draft-message summary:after{content:"+";font-size:20px}
+.draft-message[open] summary:after{content:"−"}
+.draft-message summary::-webkit-details-marker,.mobile-nav summary::-webkit-details-marker{display:none}
+.draft-message .message-sample{margin:2px 0 14px;color:white;font-size:16px;user-select:text}
+.copy-message{border:1px solid #badfff;background:transparent;color:white;border-radius:30px;padding-inline:20px}
+.copy-result{display:block;font-size:14px;margin-top:8px}
+@media(max-width:950px){
+ html:has(.mobile-nav[open]){overflow:hidden}
+ body .header:has(.mobile-nav[open]){background:#063581;backdrop-filter:none}
+ .header-inner{padding-inline:clamp(12px,4vw,28px);gap:9px}
+ .brand{gap:8px;font-size:14px}
+ .brand small{font-size:8px;letter-spacing:.065em}
+ .brand .brand-mark{height:36px;width:36px}
+ .header-book{padding:10px 14px;font-size:13px;gap:7px}
+ .mobile-nav summary{height:44px;width:44px;justify-content:center;border-radius:50%;background:#ffffff17}
+ .mobile-nav summary span{width:21px}
+ .mobile-nav summary span:before,.mobile-nav summary span:after{content:"";display:block;height:2px;background:white;border-radius:5px;transition:transform .25s}
+ .mobile-nav summary span:before{transform:translateY(-3px)}
+ .mobile-nav summary span:after{transform:translateY(3px)}
+ .mobile-nav[open] summary span:before{transform:translateY(1px) rotate(45deg)}
+ .mobile-nav[open] summary span:after{transform:translateY(-1px) rotate(-45deg)}
+ .mobile-nav nav{
+   position:fixed;inset:var(--header) 0 auto;width:100%;height:calc(100dvh - var(--header));overflow-y:auto;
+   background:linear-gradient(#f9fcff 35%,#c5e5ffbb),url(images/sea.webp) center bottom/cover;
+   border:0;box-shadow:none;padding:clamp(14px,3svh,40px) var(--pad) max(26px,env(safe-area-inset-bottom));
+   display:flex;flex-direction:column;justify-content:space-between;gap:28px;overscroll-behavior:contain
+ }
+ .menu-links,.menu-contact{width:min(100%,600px);margin-inline:auto}
+ .mobile-nav .menu-links a{
+   display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #133f7929;
+   font-size:clamp(21px,5.8vw,30px);line-height:1.24;letter-spacing:-.045em;
+   min-height:clamp(52px,8.5svh,82px);padding:10px 0;font-weight:700
+ }
+ .menu-links a:after{content:"↗";color:#1555ac;font-size:20px;font-weight:500}
+ .menu-links a:active{color:#094db5}
+ .mobile-nav .menu-contact a{display:flex;align-items:center;min-height:44px;padding:6px 0;font-size:15px;font-weight:600}
+ .mobile-nav .menu-contact .menu-call{font-size:clamp(24px,6vw,32px);letter-spacing:-.04em;font-weight:800}
+ .mobile-nav .menu-contact .btn{margin-top:16px;min-height:54px;background:#082d68;color:white}
+ .mobile-nav[open] nav{animation:menu-slide .32s cubic-bezier(.2,.75,.24,1)}
+ @keyframes menu-slide{from{opacity:.3;transform:translateY(-16px)}}
+}
+@media(max-width:700px){
+ .services .lead{margin-top:3px}
+ .services .lead a{display:inline-flex;align-items:center;min-height:44px}
+ .services .section-heading{margin-bottom:6px}
+ .filters button{padding:8px 11px}
+ .filters{gap:6px}
+ .service summary{font-size:15px}
+ .service-book{display:flex;justify-content:center;background:#e7f3ff;border-radius:30px;text-decoration:none;margin:10px 0 18px}
+ .author{bottom:calc(6% + 118px)}
+ .invitation p{font-size:clamp(13px,3.55vw,16px)}
+ .contact-actions .btn{font-size:14px}
+ .booking .lead{font-size:17px}
+}
+@media(max-width:374px){
+ .header-inner{gap:5px;padding-inline:10px}
+ .header .brand{gap:5px;font-size:12px}
+ .header .brand-mark{width:29px;height:29px}
+ .header .brand small{font-size:7px}
+ .header-book{padding-inline:10px;font-size:12px}
+ .header-book span{display:none}
+ .invitation p{font-size:12px}
+ .contact-actions .btn{font-size:12px}
+}
+@media(max-width:700px) and (max-height:720px){.author{bottom:calc(3% + 104px)}}
+@media(max-width:950px){
+ .mobile-nav .menu-contact a:not(.btn):not(.menu-call){text-wrap:balance}
+ .mobile-nav nav{padding-bottom:max(22px,calc(env(safe-area-inset-bottom) + 10px))}
+}
+@media(max-width:950px) and (max-height:665px){
+ .mobile-nav nav{gap:12px;padding-top:8px}
+ .mobile-nav .menu-links a{min-height:48px;padding:8px 0;font-size:20px}
+ .mobile-nav .menu-contact .btn{margin-top:6px;min-height:48px}
+}
+@media(min-width:350px) and (max-width:380px){
+ .author span{display:block}
+ .author{padding-right:10px}
+}
+@media(max-width:700px){
+ .invitation p{font-size:clamp(13px,3.7vw,16px);letter-spacing:-.025em}
+ .invitation .btn{font-size:15px}
+ .header-book:focus-visible,.mobile-nav summary:focus-visible,.booking a:focus-visible{outline-color:white}
+}

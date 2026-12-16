@@ -66,7 +66,36 @@ if (!reduce.matches && "IntersectionObserver" in window && !CSS.supports("animat
   document.querySelectorAll(".care-copy,.portrait,.bio,.faq details,.booking-grid>div,.shore img")
     .forEach(el=>enter.observe(el));
 }
-const menu=document.querySelector(".mobile-nav");menu?.addEventListener("click",e=>{if(e.target.closest("a"))menu.open=false;});addEventListener("keydown",e=>{if(e.key==="Escape"&&menu?.open){menu.open=false;menu.querySelector("summary").focus();}});
+const menu=document.querySelector(".mobile-nav");
+const menuButton=menu.querySelector("summary");
+const mobileWidth=matchMedia("(max-width:950px)");
+function syncMenu(){
+  const open=menu.open&&mobileWidth.matches;
+  menuButton.setAttribute("aria-label",open?"Закрыть меню":"Меню");
+  document.querySelectorAll("main,footer").forEach(el=>el.inert=open);
+}
+menu.addEventListener("toggle",syncMenu);
+mobileWidth.addEventListener("change",()=>{menu.open=false;syncMenu()});
+addEventListener("pageshow",()=>{menu.open=false;syncMenu()});
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&menu.open){menu.open=false;menuButton.focus()}
+});
+document.addEventListener("click",event=>{
+  const link=event.target.closest("a");
+  if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  if(menu.open){
+    menu.open=false;
+    syncMenu();
+  }
+  // A direct booking request should bypass the long scroll through the tour.
+  if(link.getAttribute("href")!=="#booking")return;
+  event.preventDefault();
+  const target=document.getElementById("booking");
+  if(location.hash!=="#booking")history.pushState(null,"","#booking");
+  target.tabIndex=-1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({behavior:"instant"});
+});
 const filters=document.querySelector(".filters"), groups=[...document.querySelectorAll(".price-section")];
 if(filters){
   filters.hidden=false;
@@ -85,9 +114,23 @@ if(filters){
 const chosen=document.querySelector(".chosen");
 const sample=document.querySelector(".message-sample");
 const defaultSample=sample?.textContent;
+const copy=document.querySelector(".copy-message");
+const result=document.querySelector(".copy-result");
+if(copy && navigator.clipboard?.writeText){
+  copy.hidden=false;
+  copy.addEventListener("click",async()=>{
+    try{
+      await navigator.clipboard.writeText(sample.textContent);
+      result.textContent="Скопировано. Вставьте текст в мессенджер.";
+    }catch{
+      result.textContent="Выделите сообщение и скопируйте вручную.";
+    }
+  });
+}
 chosen?.querySelector("button").addEventListener("click",()=>{
   chosen.hidden=true;
   sample.textContent=defaultSample;
+  result.textContent="";
   document.querySelector(".contact-actions a").focus();
 });
 document.querySelectorAll(".service").forEach(service=>{
@@ -99,7 +142,8 @@ document.querySelectorAll(".service").forEach(service=>{
     const title=service.querySelector("summary span").textContent;
     const price=service.querySelector("strong").textContent;
     chosen.querySelector("span").textContent=title+" · "+price;
-    sample.textContent="«Мария, здравствуйте! Хочу записаться на услугу „"+title+"“. Когда есть свободное время?»";
+    sample.textContent="Здравствуйте, Мария! Меня интересует услуга «"+title+"». Когда можно прийти?";
+    result.textContent="";
     chosen.hidden=false;
   });
   service.append(link);
