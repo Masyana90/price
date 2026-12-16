@@ -12,7 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="studio-motion.css?v=3">
+<link rel="stylesheet" href="studio-motion.css?v=4">
+<link rel="icon" href="images/marble.webp">
+<script type="module" src="sculpture.js"></script>
 <script src="studio-motion.js?v=3" defer>
 </script>
 </head>
@@ -59,6 +61,9 @@
 <span>Мария Колесник<small>24 года практики</small>
 </span>
 </a>
+  <span class="spin-hint" aria-hidden="true">↔  Вращайте 360°</span>
+  <div class="spin" tabindex="0" role="group" aria-label="Вращение модели. Перетащите в сторону или используйте стрелки влево и вправо. Home возвращает исходный ракурс."></div>
+  <button class="motion-switch" type="button" aria-label="Приостановить анимацию"></button>
   <a class="down" href="#visit" aria-label="Как проходит приём">↓</a>
 </section>
 <section class="story" id="visit" aria-label="Этапы ухода">

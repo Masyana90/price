@@ -275,3 +275,34 @@ h2 em,.catalog-hero em{font-family:Georgia,serif}
  .hero:before{animation:ripple 2s 2 ease-out}
  @keyframes ripple{from{transform:translateX(-50%) scale(.4)}to{opacity:0;transform:translateX(-50%) scale(1.6)}}
 }
+
+.sculpture{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.rendered .sculpture{opacity:1}
+.rendered .marble,.rendered .story-pics,.hero.rendered:before,.hero.rendered:after{display:none}
+.invitation,.author,.down,.motion-switch{z-index:1}
+.motion-switch{display:none;position:absolute;bottom:5%;left:var(--pad);width:48px;height:48px;background:white;border:0;border-radius:50%;color:var(--ink)}
+.rendered .motion-switch{display:grid;place-items:center}
+.motion-switch:before{content:"";width:12px;height:15px;border-inline:4px solid;box-sizing:border-box}
+.motion-switch.paused:before{border:8px solid transparent;border-left:12px solid;margin-left:10px}
+@media(max-width:700px){.motion-switch{bottom:auto;left:auto;right:18px;top:33%;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.sculpture,.rendered .motion-switch{display:none}}
+.spin{display:none;position:absolute;left:30%;width:40%;top:24%;height:67%;touch-action:pan-y pinch-zoom;cursor:grab}
+.rendered .spin{display:block}
+.spin:active{cursor:grabbing}
+.spin:focus-visible{outline:2px dashed white;border-radius:40%}
+@media(max-width:950px){
+ .spin{left:12%;width:76%;height:48%}
+ .motion-switch{bottom:auto;top:31%;left:16px;right:auto}
+}
+@media(prefers-reduced-motion:reduce){.rendered .spin{display:none}}
+.spin-hint{display:none;position:absolute;z-index:1;left:calc(var(--pad) + 60px);bottom:calc(5% + 6px);padding:8px 15px;pointer-events:none;border-radius:24px;background:#ffffffdb;color:#082e61;font-size:12px;font-weight:700}
+.rendered .spin-hint{display:block}
+@media(max-width:950px){.spin-hint{left:50%;bottom:26%;transform:translateX(-50%);white-space:nowrap}}
+@media(max-width:700px){.spin-hint{bottom:28%}}
+@media(max-height:750px) and (max-width:950px){.rendered .spin-hint{display:none}}
+@media(min-width:701px) and (max-width:950px){
+ .motion-switch{top:auto;left:var(--pad);bottom:4%}
+ .spin-hint{transform:none;left:calc(var(--pad) + 60px);bottom:calc(4% + 6px)}
+ .spin{height:65%}
+ .author{bottom:21%}
+}
