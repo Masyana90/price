@@ -39,7 +39,7 @@ for file in ("index.html", "polylook.html", "main.html", "_tools/sitemap.xml"):
     (out / Path(file).name).write_text(page,encoding="utf-8")
 
 for asset in ("maria.jpg", "studio-motion.css", "studio-motion.js", "sculpture.js",
-              "images/sea.webp", "images/marble.webp", "images/silk.webp", "images/orbit/sculpture.bin"):
+              "images/steps.webp", "images/sea.webp", "images/marble.webp", "images/silk.webp", "images/orbit/sculpture.bin"):
     (out / asset).parent.mkdir(exist_ok=True,parents=True)
     shutil.copyfile(root / asset, out / asset)
 (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {live}sitemap.xml\n")

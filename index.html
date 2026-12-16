@@ -17,10 +17,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="studio-motion.css?v=6">
+<link rel="stylesheet" href="studio-motion.css?v=7">
 <link rel="icon" href="images/marble.webp">
-<script type="module" src="sculpture.js?v=6"></script>
-<script src="studio-motion.js?v=6" defer>
+<script type="module" src="sculpture.js?v=7"></script>
+<script src="studio-motion.js?v=7" defer>
 </script>
 <script type="application/ld+json">
 {
@@ -279,11 +279,11 @@ body:has(.hero) .header{background:#063581}
 <span id="treatment"></span>
 <div class="section-heading">
 <div>
-<p class="eyebrow reveal">Прайс-лист</p>
+<p class="eyebrow reveal">02 — Выберите услугу</p>
 <h2 class="reveal">Услуги <em>и цены</em>
 </h2>
 </div>
-<p class="lead reveal">Нажмите на услугу, чтобы узнать, что входит в стоимость.</p>
+<p class="lead reveal">Выберите услугу, чтобы посмотреть подробности и перейти к записи.</p>
 </div>
 <div class="service-layout">
 <div class="filters" aria-label="Фильтр услуг" hidden>
@@ -445,34 +445,33 @@ body:has(.hero) .header{background:#063581}
 <h2 class="reveal">Домашний<br>
 <em>уход</em>
 </h2>
-<p class="lead">В разделе Pollylook собраны средства для очищения и увлажнения кожи стоп, ухода за ногтями и сухими участками кожи.</p>
+<p class="lead">На приёме я покажу, куда наносить крем и как часто им пользоваться. А здесь можно познакомиться со средствами Pollylook для стоп и ногтей.</p>
 <a class="product-link" href="polylook.html">
 <span>
-<strong>Pollylook</strong>
-<small>Средства для ухода за стопами</small>
+<strong>Подобрать домашний уход</strong>
 </span>
 <b aria-hidden="true">↗</b>
 </a>
 </div>
 </section>
 <section class="section about wrap" id="about">
-<div class="portrait reveal">
-<img src="maria.jpg" alt="Мария Колесник" width="384" height="512" loading="lazy">
-<span>МАРИЯ КОЛЕСНИК · ПОДОЛОГ</span>
+<div class="profile-heading">
+<p class="eyebrow">04 — Ваш подолог</p>
+<h2 class="reveal">Мария <em>Колесник</em></h2>
 </div>
-<div>
-<p class="eyebrow reveal">04 — Ваш специалист</p>
-<h2 class="reveal">Мария<br>
-<em>Колесник.</em>
-</h2>
-<p class="lead">Я дипломированный подолог с медицинским образованием по специальности «Сестринское дело». Принимаю во Всеволожске на Октябрьском проспекте, 90.</p>
-<p>Работаю с кожей стоп и ногтями, в том числе с мозолями, трещинами и вросшими ногтями. Инструменты проходят трёхэтапную стерилизацию.</p>
+<div class="portrait">
+<img src="maria.jpg" alt="Мария Колесник" width="384" height="512" loading="lazy">
+
+</div>
+<div class="bio">
+<p class="lead">Я дипломированный подолог с медицинским образованием по специальности «Сестринское дело».</p>
+<p>На приёме мы вместе решаем, какой уход нужен именно вам. Я работаю с мозолями, трещинами и вросшими ногтями. Инструменты проходят трёхэтапную стерилизацию.</p>
+</div>
 <div class="experience">
 <strong>24</strong>
-<span>года<br>практического опыта</span>
+<span>года<br>практики</span>
 </div>
-<a class="inline-link" href="#booking">Выбрать время ↗</a>
-</div>
+<a class="inline-link" href="#booking">Записаться к Марии ↗</a>
 </section>
 <section id="questions" class="faq section wrap">
 <div><p class="eyebrow">05 — Перед визитом</p>
@@ -483,6 +482,7 @@ body:has(.hero) .header{background:#063581}
 <details><summary>Можно прийти только с одной мозолью?</summary><p>Да. Обработка одной мозоли стоит 900 ₽. Это отдельная услуга, полный педикюр для неё не нужен.</p></details>
 <details><summary>Где проходит приём и как записаться?</summary><p>Кабинет находится во Всеволожске на Октябрьском проспекте, 90. Позвоните по номеру <a href="tel:+79215774616">+7 921 577-46-16</a> или выберите <a href="#booking">мессенджер</a>. Приём по записи в понедельник, вторник, среду и субботу.</p></details>
 </div></section>
+<div class="shore" aria-hidden="true"><img src="images/steps.webp" width="1344" height="896" alt="" loading="lazy"></div>
 <section class="booking" id="booking">
 <span id="contact">
 </span>
@@ -492,9 +492,10 @@ body:has(.hero) .header{background:#063581}
 <h2>Запись<br>
 <em>на приём</em>
 </h2>
-<p class="lead">Позвоните или напишите мне. Укажите, какая услуга нужна и когда вам удобно прийти. Я подтвержу свободное время.</p>
+<p class="lead">Напишите, что вас беспокоит и когда вам удобно прийти. Я отвечу и подтвержу время.</p>
+<div class="chosen" hidden><span></span><button type="button" aria-label="Сбросить выбор услуги">×</button></div>
 <div class="contact-actions">
-<a class="btn light" href="https://max.ru/u/f9LHodD0cOIDWlmFbb30WPRnYsYARx5hOiN-JXVBSh670RS9WmrFy0OLJL8">Записаться в MAX ↗</a>
+<a class="btn light" href="https://max.ru/u/f9LHodD0cOIDWlmFbb30WPRnYsYARx5hOiN-JXVBSh670RS9WmrFy0OLJL8">MAX ↗</a>
 <a class="btn ghost" href="https://t.me/Maria_Masyana">Telegram ↗</a>
 <a class="btn ghost" href="https://wa.me/79215774616">WhatsApp ↗</a>
 </div>
@@ -503,8 +504,9 @@ body:has(.hero) .header{background:#063581}
 <div class="location" id="location">
 <span id="schedule">
 </span>
-<p class="eyebrow">Адрес и расписание</p>
+<p class="eyebrow">Адрес и время приёма</p>
 <h3>Всеволожск,<br>Октябрьский проспект, 90</h3>
+<p class="slot-note">По предварительной записи</p>
 <dl>
 <div>
 <dt>Пн, вт, ср</dt>

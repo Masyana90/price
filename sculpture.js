@@ -35,8 +35,13 @@ function sculpture(bytes) {
     const [x,y,z] = [0,2,4].map(k => data.getInt16(start+k,true)/4096);
     if (x<=0 || y>2.55 || data.getUint8(start+11)) continue;
     const [nx,ny,nz] = [6,7,8].map(k=>data.getInt8(start+k)/127);
-    const bend = .59 * Math.max(0,Math.min(1,(1.26-y)/.66));
-    vertices[i] = [x-.78+.11*y,...rotate(y-.64,z-.19,bend),nx,...rotate(ny,nz,bend),data.getUint8(start+9)/255];
+    // The skin of the ankle follows the joint. Transform its normals using
+    // the inverse transpose of the bend, including the lateral leg lean.
+    const t = Math.max(0, Math.min(1,(1.48-y)/1.04));
+    const bend = .65*t*t*(3-2*t);
+    const slope = -.65*6*t*(1-t)/1.04;
+    const adjustedY=(ny-.11*nx-slope*(y-.64)*nz)/(1-slope*(z-.19));
+    vertices[i] = [x-.78+.11*y,...rotate(y-.64,z-.19,bend),nx,...rotate(adjustedY,nz,bend),data.getUint8(start+9)/255];
     vertices[i].id=i;
   }
   const top = limit-.64;
@@ -90,8 +95,16 @@ vec3 pose(vec3 p){
 }
 void main(){
   local=position;
-  vec3 p=pose(position-vec3(0,-.09,.3));
-  N=pose(normal);
+  // A sloped stone cut catches a thin highlight around the rim.
+  float k=clamp((local.y-.82)/.72,0.,1.);
+  float bevel=k*k*(3.-2.*k);
+  float slope=-.42*local.z*6.*k*(1.-k)/.72;
+  local.y-=.42*local.z*bevel;
+  vec3 p=pose(local-vec3(0,-.09,.3));
+  vec3 n=normal;
+  n.y/=1.+slope;
+  n.z+=.42*bevel*n.y;
+  N=pose(normalize(n));
   eye=vec3(0,0,9)-p;
   ao=occlusion;
   float w=1.-p.z/9.;
@@ -124,7 +137,7 @@ float noise(vec3 p){
 void main(){
   vec3 n=normalize(N), v=normalize(eye);
   vec3 key=normalize(vec3(-.85+.18*sin(time*.55),.94,.68));
-  float diffuse=max(0.,dot(n,key));
+  float diffuse=smoothstep(-.38,1.05,dot(n,key));
   float rim=pow(1.-clamp(dot(v,n),0.,1.),3.);
   float gloss=max(0.,dot(normalize(key+v),n));
   vec3 p=local*3.;
@@ -136,14 +149,19 @@ void main(){
               (1.-smoothstep(.008,.090,seam))*.35;
   float flecks=noise(local*118.);
   float glaze=pow(max(0.,dot(reflect(-v,n),normalize(vec3(.7,.1,-.6)))),12.);
-  vec3 stone=vec3(.99,.975,.942)-.051*cloud-vec3(.15,.115,.08)*veins+.038*(flecks-.5);
-  vec3 light=vec3(.26,.36,.52)+vec3(.68,.64,.58)*diffuse+.08*n.y;
-  float water=sin(local.y*31.+sin(local.x*14.+time)+time*1.4+cloud*4.);
-  light+=vec3(.18,.33,.48)*max(0.,-n.y)*(.6+.4*smoothstep(.78,1.,water));
-  vec3 color=stone*light*(.67+.33*ao)+vec3(.48,.64,.8)*rim*.62;
-  color+=.24*pow(gloss,86.)+.08*pow(gloss,8.)+glaze*vec3(.16,.24,.29);
-  color+=vec3(.13,.085,.045)*pow(max(0.,dot(n,normalize(vec3(.4,.9,-.3)))),6.);
-  color-=.16*max(color-.68,vec3(0.));
+  vec3 stone=vec3(1.,.977,.938)-.04*cloud-vec3(.12,.097,.073)*veins+.042*(flecks-.5);
+  // Soft sky fill, warm sun, and cool reflected light from the water.
+  vec3 sky=mix(vec3(.29,.37,.48),vec3(.53,.61,.72),n.y*.5+.5);
+  vec3 light=sky+vec3(.59,.535,.445)*diffuse;
+  float ripple=local.y*9.+local.x*6.+cloud*2.8+time*.68;
+  float water=pow(.5+.5*sin(ripple+sin(local.z*13.+time*.37)),8.);
+  light+=vec3(.09,.17,.24)*max(0.,-n.y)*(.55+.45*water);
+  vec3 color=stone*light*mix(.52,1.,sqrt(clamp(ao,0.,1.)));
+  color+=vec3(.32,.43,.58)*rim*.55;
+  color+=.16*pow(gloss,80.)+.05*pow(gloss,9.)+glaze*vec3(.11,.15,.2);
+  color+=vec3(.18,.105,.05)*pow(max(0.,dot(n,normalize(vec3(.4,.9,-.3)))),5.);
+  vec3 bright=max(color-.8,vec3(0.));
+  color=min(color,vec3(.8))+bright/(1.+3.6*bright);
   if(mirror){
     vec2 uv=gl_FragCoord.xy/resolution;
     float wave=sin(uv.y*580.+sin(uv.x*90.+time)+time*2.);
@@ -345,7 +363,7 @@ function mount(host,mesh,image){
     if(!paused)pitch+=(pointerY*.33-pitch)*k;
     const turn=smooth(phase-1)+smooth(phase-2);
     const focus=Math.sin(turn*Math.PI/2);
-    const base=Math.min(narrow?.32:rect.width<=950?.36:.445,rect.width/rect.height*.56);
+    const base=Math.min(narrow?.335:rect.width<=950?.36:.445,rect.width/rect.height*.585);
     const size=narrow?Math.min(.185,rect.width/rect.height*.38):Math.min(.385,rect.width/rect.height*.233);
     const tilt=1.21+(spin%(2*Math.PI))+yaw+.1*Math.sin(clock*.68)-1.25*(1-intro);
     const startAngle=1.21+Math.atan2(Math.sin(tilt-1.21),Math.cos(tilt-1.21));
@@ -354,7 +372,7 @@ function mount(host,mesh,image){
       mix(.17+pitch,.23+.19*focus),
       mix(-.31+.04*Math.sin(clock*.75),-.39+.28*focus)
     ],mix(.53,narrow?.51:.277),
-      mix((narrow?.47:.595)+.012*Math.sin(clock*1.3),narrow?.286:.54),
+      mix((narrow?.46:.595)+.012*Math.sin(clock*1.3),narrow?.286:.54),
       mix(base*(.74+.26*intro),size*(1+.08*focus)),blend);
     host.classList.add("rendered");
     if(!paused && phase<1 && rect.bottom>0) schedule();

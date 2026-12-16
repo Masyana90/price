@@ -70,11 +70,22 @@ if(filters){
     schedule();
   });
 }
+const chosen=document.querySelector(".chosen");
+chosen?.querySelector("button").addEventListener("click",()=>{
+  chosen.hidden=true;
+  document.querySelector(".contact-actions a").focus();
+});
 document.querySelectorAll(".service").forEach(service=>{
   const link=document.createElement("a");
   link.href="#booking";
   link.textContent="Записаться на приём ↗";
   link.className="service-book";
+  link.addEventListener("click",()=>{
+    const title=service.querySelector("summary span").textContent;
+    const price=service.querySelector("strong").textContent;
+    chosen.querySelector("span").textContent=title+" · "+price;
+    chosen.hidden=false;
+  });
   service.append(link);
 });
 })();

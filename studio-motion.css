@@ -406,3 +406,110 @@ h2 em,.catalog-hero em{font-family:Georgia,serif}
  .cinema .story-text h2{font-size:4.9vw}
  .chapters button{font-size:12px}
 }
+
+/* From the texture of the cream to the person behind the practice. */
+.care-banner,.catalog-hero{position:relative;isolation:isolate;display:block;background:#e7f4ff;padding:0;min-height:0;overflow:hidden}
+.care-media,.catalog-product{overflow:hidden;position:absolute;inset:0;z-index:-1;height:auto;margin:0}
+.care-media:after,.catalog-product:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#e7f4ff 4%,#e7f4ffee 31%,#e7f4ff00 69%)}
+.catalog-product img{height:100%;max-height:none;border-radius:0}
+.care-copy,.catalog-hero-inner{display:flex;align-items:start;flex-direction:column;justify-content:center;min-height:clamp(550px,75svh,840px);padding-block:76px}
+.care-copy .lead,.catalog-hero .lead{max-width:min(38vw,490px);font-size:clamp(16px,1.3vw,21px);color:#16375c}
+.care-copy h2,.catalog-hero h1{font-size:clamp(62px,7.6vw,130px);line-height:.96}
+.product-link{padding:15px 24px;color:white;background:#073782;border:0;border-radius:50px;font-size:14px;gap:22px}
+.product-link b{line-height:1;font-size:20px}
+.about{grid-template-columns:minmax(0, .85fr) minmax(0,1fr);grid-template-areas:"image title" "image bio" "image experience" "image action";gap:24px 8vw;align-items:center}
+.profile-heading{grid-area:title}
+.profile-heading em{display:block}
+.about .portrait{grid-area:image;align-self:stretch;border-radius:50vw 50vw 4px 4px}
+.about .portrait img{position:absolute;inset:0;width:100%;height:100%;object-position:46% 35%;animation:none}
+.about .bio{grid-area:bio}
+.about .lead{margin:0 0 16px;color:var(--ink)}
+.about .experience{grid-area:experience;margin:0;border:0;padding:0;line-height:1.25;color:#094db5}
+.experience strong{font:italic 400 clamp(72px,7vw,120px)/.9 Georgia,serif;letter-spacing:-.07em}
+.about .inline-link{grid-area:action;justify-self:start;display:flex;min-height:44px;align-items:center}
+.faq{padding-bottom:clamp(46px,7vw,115px)}
+.faq summary{letter-spacing:-.025em}
+.faq details p{margin-right:12px}
+.shore{position:relative;overflow:hidden;height:clamp(260px,33vw,570px);background:#0a3571}
+.shore img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.shore:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#062e68,transparent 48%)}
+.booking,.selection{background:linear-gradient(#062e68,#061c44);padding-block:40px 72px;color:#fff}
+.booking{scroll-margin-top:12px}
+.booking .lead{font-size:17px}
+.booking .phone{font:600 clamp(22px,2.2vw,36px)/1.3 var(--sans);letter-spacing:-.04em;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.contact-actions{gap:8px;margin:22px 0 12px}
+.contact-actions .btn{padding:13px 18px;min-height:48px}
+.chosen{margin-top:16px;display:flex;align-items:center;gap:10px;justify-content:space-between;border-block:1px solid #fff4;padding-block:8px;font-weight:700;font-size:15px}
+.chosen button{font-size:24px;color:white;background:transparent;border:0;min-width:44px;min-height:44px}
+.location h3{font:600 clamp(23px,2.2vw,36px)/1.26 var(--sans);letter-spacing:-.045em;margin:16px 0 25px}
+.location dl>div{font-size:15px;line-height:1.6}
+.location .inline-link{min-height:44px;display:inline-flex;align-items:center;color:white}
+.slot-note{margin-bottom:12px;color:#cfe7ff;font-size:14px}
+.footer{border-top:1px solid #ffffff38}
+.footer-inner>div a{display:inline-flex;align-items:center;min-height:44px}
+.catalog-grid{display:block;border-top:1px solid var(--line);counter-reset:item}
+.catalog-item{counter-increment:item;border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;padding:0}
+.catalog-item summary{display:flex;align-items:center;gap:22px;font-size:clamp(18px,2vw,32px);letter-spacing:-.035em;list-style:none;line-height:1.25;padding-block:24px}
+.catalog-item summary::-webkit-details-marker{display:none}
+.catalog-item summary:before{content:counter(item,decimal-leading-zero);font-size:13px;color:#094db5;letter-spacing:0}
+.catalog-item summary:after{content:"+";margin-left:auto;color:#094db5;font-weight:400;font-size:26px}
+.catalog-item[open] summary:after{content:"−"}
+.catalog-item p{font-size:16px;max-width:62ch;margin:0 0 24px 39px}
+.selection h2 em,.selection .eyebrow,.selection .step-no{color:#b7daff}
+.selection .btn{background:white;color:#073782}
+.selection .inline-link{color:white}
+.selection .step-card{border-color:#fff4;border-radius:0}
+.selection .step-card p{color:#d6e8ff;font-size:16px}
+@media(max-width:760px){
+ .care-media,.catalog-product{height:clamp(315px,46svh,480px)}
+ .care-media:after,.catalog-product:after{background:linear-gradient(0deg,#e7f4ff 1%,#e7f4ffad 14%,transparent 42%)}
+ .care-copy,.catalog-hero-inner{min-height:0;padding-top:clamp(272px,39svh,410px);padding-bottom:50px;gap:16px}
+ .care-copy h2,.catalog-hero h1{font-size:clamp(50px,13.7vw,78px);letter-spacing:-.062em;margin:0}
+ .care-copy .lead,.catalog-hero .lead{max-width:39ch;line-height:1.5}
+ .care-copy .eyebrow,.catalog-hero .eyebrow{margin-top:0}
+ .catalog-hero-inner>div>.inline-link:first-child{position:absolute;top:14px;left:var(--pad);border:0;border-radius:50px;padding:10px 14px;background:white;min-height:44px}
+ .catalog-hero .lead{margin-top:17px}
+ .product-link{margin-top:6px;min-height:52px;width:100%;justify-content:space-between}
+ .about{grid-template-columns:1.4fr 1fr;grid-template-areas:"title title" "image experience" "bio bio" "action action";gap:22px 16px;padding-block:56px}
+ .profile-heading h2{margin-top:14px;font-size:clamp(46px,12.8vw,76px);line-height:.98}
+ .about .portrait{aspect-ratio:3/4;align-self:start;width:100%;border-radius:120px 120px 5px 5px}
+ .about .portrait img{object-position:center;object-fit:contain}
+ .about .experience{display:grid;justify-items:center;text-align:center;gap:9px}
+ .experience strong{font-size:clamp(65px,20vw,112px)}
+ .experience span{font-weight:600;font-size:16px}
+ .about .lead{font-size:18px;font-weight:600;letter-spacing:-.025em}
+ .about .inline-link{margin-top:-10px}
+ .faq summary{font-size:17px;gap:12px}
+ .shore{height:clamp(235px,34svh,380px)}
+ .shore img{object-position:36% center}
+ .booking,.selection{padding-block:12px 40px}
+ .booking-grid{display:block}
+ .booking h2{font-size:clamp(48px,13vw,70px);margin:14px 0 18px}
+ .booking .lead{font-size:16px}
+ .contact-actions{display:flex;gap:5px;flex-wrap:wrap}
+ .contact-actions .btn{flex:auto;font-size:clamp(12px,3.25vw,15px);padding:12px 7px}
+ .booking .phone{font-size:26px}
+ .location{border-left:0;border-top:1px solid #fff3;margin-top:25px;padding:26px 0 0}
+ .location dl>div{grid-template-columns:79px 1fr;font-size:14px}
+ .catalog-item summary{gap:12px;padding-block:18px}
+ .catalog-item p{margin-left:29px}
+ .selection .inline-link{margin:12px 0;display:flex;align-items:center;min-height:44px;width:fit-content}
+ .selection .btn{width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .shore img,.catalog-product img{animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  .about .experience{animation:chapter-in linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  .booking,.care-banner{animation:none}
+ }
+}
+@media(max-width:760px){
+ .about .bio{animation:none}
+ .about .portrait{background:#e9f3fc}
+ .faq h2{line-height:1.02}
+ .faq summary{min-height:62px}
+ .booking .chosen{font-size:14px}
+ .booking .contact-actions a{font-size:clamp(12px,3.4vw,15px)}
+ .footer-inner>div{width:100%;justify-content:space-between}
+ .footer-inner>div a{font-size:14px}
+}
