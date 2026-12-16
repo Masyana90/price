@@ -5,9 +5,10 @@ const header=document.querySelector(".header"), hero=document.querySelector(".he
 const steps=[...document.querySelectorAll("[data-step]")], scenes=[...document.querySelectorAll(".story-image")];
 let raf=0, active=-1;
 function paint(){
+ header.classList.toggle("scrolled",scrollY>30);
  raf=0; const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
  document.documentElement.style.setProperty("--reading",Math.min(100,Math.max(0,scrollY/max*100))+"%");
- if(hero&&!reduce.matches){const progress=Math.max(0,Math.min(1,-hero.getBoundingClientRect().top/Math.max(1,hero.offsetHeight)));hero.style.setProperty("--hero-scale",String(1+progress*.13));}
+ if(hero&&!reduce.matches){const progress=Math.max(0,Math.min(1,-hero.getBoundingClientRect().top/Math.max(1,hero.offsetHeight)));hero.style.setProperty("--travel",progress);}
  if(story&&steps.length){const mobile=matchMedia("(max-width:700px)").matches, top=header.offsetHeight+(mobile?story.querySelector(".story-visual").offsetHeight:0);
  const line=top+Math.max(40,(innerHeight-top)*.45);
  let next=0;steps.forEach((el,i)=>{if(el.getBoundingClientRect().top<=line)next=i;});
@@ -31,3 +32,11 @@ function connect(id){if(id!==attempt)return;try{const client=new window.Sketchfa
 load.addEventListener("click",()=>{if(ready){focusZone();return;}if(loading)return;loading=true;const id=++attempt;load.disabled=true;load.textContent="Загрузка модели…";status.textContent="Подключаем интерактивную модель.";iframe.hidden=false;timeout=setTimeout(()=>fail(id),18000);if(window.Sketchfab){connect(id);return;}const sdk=document.createElement("script");sdk.src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js";sdk.onload=()=>connect(id);sdk.onerror=()=>fail(id);document.head.append(sdk);});
 document.querySelector(".prices")?.addEventListener("click",e=>{const summary=e.target.closest(".service summary");if(!summary)return;const item=summary.parentElement;requestAnimationFrame(()=>{if(!item.open)return;document.querySelectorAll(".service[open]").forEach(el=>{if(el!==item)el.open=false;});zone=item.dataset.zone||"whole";status.textContent="Выбрана зона: "+zoneNames[zone]+(ready?". Модель можно вращать рукой.":". Откройте 3D-модель для просмотра.");focusZone();schedule();});});
 })();
+const cover = document.querySelector(".hero");
+if (cover && matchMedia("(pointer:fine)").matches) {
+  cover.addEventListener("pointermove", event => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    cover.style.setProperty("--x", (event.clientX / innerWidth - .5) * 36 + "px");
+    cover.style.setProperty("--y", (event.clientY / innerHeight - .5) * 20 + "px");
+  });
+}
