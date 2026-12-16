@@ -42,10 +42,10 @@ function go(i){
   scrollTo({top:top+(journey.offsetHeight-hero.offsetHeight)*(i+1)/3.45,behavior:"smooth"});
 }
 buttons.forEach((button,i)=>button.addEventListener("click",()=>go(i)));
-document.querySelector(".down")?.addEventListener("click",event=>{
+document.querySelectorAll('a[href="#visit"]').forEach(link=>link.addEventListener("click",event=>{
   if(!journey.classList.contains("cinema"))return;
   event.preventDefault();go(0);
-});
+}));
 reduce.addEventListener("change",schedule);
 if(journey){
   paint();
@@ -54,6 +54,18 @@ if(journey){
 function schedule(){if(!raf)raf=requestAnimationFrame(paint);}
 addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule,{passive:true});addEventListener("pageshow",schedule);schedule();
 if("IntersectionObserver" in window&&!reduce.matches){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");observer.unobserve(e.target);}});},{threshold:.14});document.querySelectorAll(".reveal").forEach(e=>observer.observe(e));}
+// Older mobile browsers still get a short entrance without scroll hijacking.
+if (!reduce.matches && "IntersectionObserver" in window && !CSS.supports("animation-timeline:view()")) {
+  const enter = new IntersectionObserver(entries=>{
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("flow-in");
+      enter.unobserve(entry.target);
+    }
+  }, {threshold:.08});
+  document.querySelectorAll(".care-copy,.portrait,.bio,.faq details,.booking-grid>div,.shore img")
+    .forEach(el=>enter.observe(el));
+}
 const menu=document.querySelector(".mobile-nav");menu?.addEventListener("click",e=>{if(e.target.closest("a"))menu.open=false;});addEventListener("keydown",e=>{if(e.key==="Escape"&&menu?.open){menu.open=false;menu.querySelector("summary").focus();}});
 const filters=document.querySelector(".filters"), groups=[...document.querySelectorAll(".price-section")];
 if(filters){
@@ -71,8 +83,11 @@ if(filters){
   });
 }
 const chosen=document.querySelector(".chosen");
+const sample=document.querySelector(".message-sample");
+const defaultSample=sample?.textContent;
 chosen?.querySelector("button").addEventListener("click",()=>{
   chosen.hidden=true;
+  sample.textContent=defaultSample;
   document.querySelector(".contact-actions a").focus();
 });
 document.querySelectorAll(".service").forEach(service=>{
@@ -84,6 +99,7 @@ document.querySelectorAll(".service").forEach(service=>{
     const title=service.querySelector("summary span").textContent;
     const price=service.querySelector("strong").textContent;
     chosen.querySelector("span").textContent=title+" · "+price;
+    sample.textContent="«Мария, здравствуйте! Хочу записаться на услугу „"+title+"“. Когда есть свободное время?»";
     chosen.hidden=false;
   });
   service.append(link);

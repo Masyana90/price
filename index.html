@@ -17,10 +17,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="studio-motion.css?v=7">
+<link rel="stylesheet" href="studio-motion.css?v=8">
 <link rel="icon" href="images/marble.webp">
-<script type="module" src="sculpture.js?v=7"></script>
-<script src="studio-motion.js?v=7" defer>
+<script type="module" src="sculpture.js?v=8"></script>
+<script src="studio-motion.js?v=8" defer>
 </script>
 <script type="application/ld+json">
 {
@@ -230,7 +230,7 @@ body:has(.hero) .header{background:#063581}
   <img class="marble" src="images/marble.webp" alt="" fetchpriority="high">
   <div class="invitation">
     <h1>Подолог<br> во Всеволожске</h1>
-    <p>Педикюр и уход за стопами</p>
+    <p>Мешает мозоль или врастает ноготь?<br>Полный педикюр не обязателен.</p>
     <a class="btn" href="#services">Услуги и цены ↓</a>
   </div>
   <a href="#about" class="author">
@@ -247,30 +247,28 @@ body:has(.hero) .header{background:#063581}
 <div class="story-text">
 <article data-step="0">
 <span class="eyebrow">01 / 03 · На приёме</span>
-<h2>Сначала —<br>
-<em>осмотр.</em>
+<h2>Что вас<br> <em>беспокоит?</em>
 </h2>
-<p>Расскажите, что вас беспокоит. Я осмотрю стопы и ногти, объясню, какие участки требуют внимания, и предложу уход.</p>
+<p>Расскажите, когда появляется дискомфорт — в обуви, на прогулке или даже в покое. Я осмотрю стопы и ногти и объясню, что можно сделать.</p>
 </article>
 <article data-step="1">
-<span class="eyebrow">02 / 03 · Процедура</span>
-<h2>Педикюр или<br> <em>одна зона?</em>
+<span class="eyebrow">02 / 03 · Выбор услуги</span>
+<h2>Сколько это<br> <em>стоит?</em>
 </h2>
-<p>Можно сделать полный педикюр или обработать только одну зону, например мозоль или край вросшего ногтя.</p>
+<p>Обработка одной мозоли стоит 900 ₽, одного края вросшего ногтя — 1 000 ₽. Если нужен полный педикюр, он стоит от 2 500 до 3 500 ₽.</p>
 </article>
 <article data-step="2">
 <span class="eyebrow">03 / 03 · После визита</span>
-<h2>Уход между<br>
-<em>визитами</em>
+<h2>Что делать<br> <em>дома?</em>
 </h2>
-<p>Покажу, как наносить средство на кожу стоп, и объясню, как часто им пользоваться дома.</p>
+<p>Разберём, какие средства у вас уже есть. Я покажу, как их наносить и что можно изменить в ежедневном уходе.</p>
 <a class="inline-link" href="#services">Посмотреть цены ↓</a>
 </article>
 </div>
 </section>
 <nav class="chapters" hidden aria-label="Этапы приёма">
 <button type="button">Осмотр</button>
-<button type="button">Процедура</button>
+<button type="button">Стоимость</button>
 <button type="button">Уход</button>
 </nav>
 </div>
@@ -283,7 +281,7 @@ body:has(.hero) .header{background:#063581}
 <h2 class="reveal">Услуги <em>и цены</em>
 </h2>
 </div>
-<p class="lead reveal">Выберите услугу, чтобы посмотреть подробности и перейти к записи.</p>
+<p class="lead reveal">Не знаете, что выбрать? <a href="#booking">Спросите меня</a></p>
 </div>
 <div class="service-layout">
 <div class="filters" aria-label="Фильтр услуг" hidden>
@@ -445,10 +443,10 @@ body:has(.hero) .header{background:#063581}
 <h2 class="reveal">Домашний<br>
 <em>уход</em>
 </h2>
-<p class="lead">На приёме я покажу, куда наносить крем и как часто им пользоваться. А здесь можно познакомиться со средствами Pollylook для стоп и ногтей.</p>
+<p class="lead">Пятки снова грубеют через несколько дней после педикюра? Посмотрите, как подбирают уход для сухой кожи, огрубевших участков и ногтей.</p>
 <a class="product-link" href="polylook.html">
 <span>
-<strong>Подобрать домашний уход</strong>
+<strong>Посмотреть варианты ухода</strong>
 </span>
 <b aria-hidden="true">↗</b>
 </a>
@@ -465,7 +463,7 @@ body:has(.hero) .header{background:#063581}
 </div>
 <div class="bio">
 <p class="lead">Я дипломированный подолог с медицинским образованием по специальности «Сестринское дело».</p>
-<p>На приёме мы вместе решаем, какой уход нужен именно вам. Я работаю с мозолями, трещинами и вросшими ногтями. Инструменты проходят трёхэтапную стерилизацию.</p>
+<p>Можно прийти, даже если неловко показывать стопы. Я работаю с мозолями, трещинами и вросшими ногтями. Сначала выслушаю вас и объясню, что предлагаю сделать.</p>
 </div>
 <div class="experience">
 <strong>24</strong>
@@ -476,7 +474,9 @@ body:has(.hero) .header{background:#063581}
 <section id="questions" class="faq section wrap">
 <div><p class="eyebrow">05 — Перед визитом</p>
 <h2 class="reveal">Вопросы<br> <em>и ответы</em></h2></div>
-<div><details><summary>Сколько стоит медицинский педикюр во Всеволожске?</summary><p>В кабинете Марии Колесник медицинский аппаратный педикюр стоит 3 500 ₽. В стоимость входит обработка ногтей и кожи стоп.</p></details>
+<div><details><summary>Как записаться, если я не знаю, какая услуга нужна?</summary><p>Не нужно разбираться в названиях процедур. <a href="#booking">Напишите мне</a>, где и когда появляется дискомфорт. После осмотра вместе выберем подходящую услугу.</p></details>
+<details><summary>Как обрабатывают инструменты?</summary><p>Инструменты проходят трёхэтапную стерилизацию. Если вас волнует этот вопрос, я расскажу об обработке перед процедурой.</p></details>
+<details><summary>Сколько стоит медицинский педикюр во Всеволожске?</summary><p>В кабинете Марии Колесник медицинский аппаратный педикюр стоит 3 500 ₽. В стоимость входит обработка ногтей и кожи стоп.</p></details>
 <details><summary>Можно записаться только на обработку ногтей?</summary><p>Да. Уход за десятью ногтями без обработки кожи стоп стоит от 2 000 до 3 000 ₽ в зависимости от сложности.</p></details>
 <details><summary>Сколько стоит обработка вросшего ногтя?</summary><p>Обработка одного края ногтевой пластины стоит 1 000 ₽. Цены на коррекцию нитиноловой нитью указаны в разделе «Коррекция ногтей».</p></details>
 <details><summary>Можно прийти только с одной мозолью?</summary><p>Да. Обработка одной мозоли стоит 900 ₽. Это отдельная услуга, полный педикюр для неё не нужен.</p></details>
@@ -492,7 +492,7 @@ body:has(.hero) .header{background:#063581}
 <h2>Запись<br>
 <em>на приём</em>
 </h2>
-<p class="lead">Напишите, что вас беспокоит и когда вам удобно прийти. Я отвечу и подтвержу время.</p>
+<p class="lead">Для записи хватит пары строк.<br><span class="message-sample">«Мария, здравствуйте! Натирает палец в обуви. Когда можно прийти?»</span></p>
 <div class="chosen" hidden><span></span><button type="button" aria-label="Сбросить выбор услуги">×</button></div>
 <div class="contact-actions">
 <a class="btn light" href="https://max.ru/u/f9LHodD0cOIDWlmFbb30WPRnYsYARx5hOiN-JXVBSh670RS9WmrFy0OLJL8">MAX ↗</a>
@@ -527,6 +527,19 @@ body:has(.hero) .header{background:#063581}
 </section>
 </main>
 <footer class="footer">
+<details class="site-map wrap">
+<summary>Карта сайта</summary>
+<nav aria-label="Карта сайта">
+<a href="#exam">Главная</a>
+<a href="#visit">Как проходит приём</a>
+<a href="#services">Услуги и цены</a>
+<a href="polylook.html">Домашний уход</a>
+<a href="#about">О Марии</a>
+<a href="#questions">Вопросы и ответы</a>
+<a href="#booking">Запись</a>
+<a href="#location">Адрес и расписание</a>
+</nav>
+</details>
 <div class="wrap footer-inner">
 <a class="brand" href="#exam">
 <span class="brand-mark">МК</span>
