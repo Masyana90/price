@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#315b42"/><text x="32" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" fill="#fafbf8">М</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+  <title>Мария Колесник — МК</title>
+  <rect width="360" height="360" rx="94" fill="white"/>
+  <g fill="#084cb2" transform="translate(-42 -840)">
+    <path d="M56 927H128L174 1011L222 927H269Q256 931 256 952V990L306 942Q317 929 301 927H364Q347 930 331 944L267 998C297 997 316 1038 339 1061Q359 1081 382 1064Q355 1098 321 1086C295 1077 284 1030 256 1012V1062L209 1049V969L161 1051L139 1055L89 968V1075L69 1090V951Q69 931 56 927Z"/>
+    <path d="M61 1100C116 1048 175 1046 230 1070C284 1093 322 1119 378 1091C333 1135 281 1129 215 1098C149 1067 116 1074 61 1100Z"/>
+  </g>
+</svg>
